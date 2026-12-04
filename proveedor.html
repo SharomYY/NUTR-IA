@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NUTR-IA | Portal de Proveedores (Perú)</title>
+  <link rel="stylesheet" href="index.css" />
+</head>
+<body>
+  <header id="nutria-topbar"></header>
+
+  <div class="subnav">
+    <div class="subnav-inner">
+      <div class="subnav-pill-brand">🏪 Portal de Proveedores NUTR-IA</div>
+      <div id="prov-tabs" class="subnav-tabs hidden">
+        <button type="button" class="tab-btn active" data-tab="mi-tienda">📍 Mi Tienda (Perú)</button>
+        <button type="button" class="tab-btn" data-tab="productos">🥗 Mis Productos</button>
+        <button type="button" class="tab-btn" data-tab="pedidos">📦 Pedidos Recibidos</button>
+      </div>
+      <div id="prov-session-area" class="user-session-bar"></div>
+    </div>
+  </div>
+
+  <main class="container">
+    <!-- LOGIN / REGISTRO DE PROVEEDOR -->
+    <section id="prov-auth-section" class="auth-panel">
+      <h1 style="font-size:1.5rem;margin-bottom:6px;">🏪 Acceso para Comercios y Emprendimientos</h1>
+      <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:16px;">
+        Administra tu tienda saludable, registra tu ubicación en Perú, publica tu catálogo con información nutricional y gestiona pedidos.
+      </p>
+
+      <div style="display:flex;gap:8px;margin-bottom:16px;">
+        <button type="button" id="pa-tab-login" class="btn btn-primary btn-sm" style="flex:1;">Iniciar Sesión</button>
+        <button type="button" id="pa-tab-reg" class="btn btn-outline btn-sm" style="flex:1;">Registrar Nuevo Comercio</button>
+      </div>
+
+      <form id="prov-login-form">
+        <div class="form-group">
+          <label for="pl-email">Correo del proveedor</label>
+          <input type="email" id="pl-email" class="form-control" required placeholder="verde@nutria.pe" />
+        </div>
+        <div class="form-group">
+          <label for="pl-pass">Contraseña</label>
+          <input type="password" id="pl-pass" class="form-control" required placeholder="123" />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Ingresar al Portal Proveedor</button>
+
+        <div class="demo-accounts-box">
+          <strong>Proveedores Demo en Perú:</strong><br>
+          • <code>verde@nutria.pe</code> / <code>123</code> (BioMarket Verde Perú - Miraflores)
+          <button type="button" class="btn btn-outline btn-sm demo-prov-btn" data-email="verde@nutria.pe" style="margin:6px 0;">Entrar BioMarket</button><br>
+          • <code>andino@nutria.pe</code> / <code>123</code> (Superfoods Andinos - Jesús María)
+          <button type="button" class="btn btn-outline btn-sm demo-prov-btn" data-email="andino@nutria.pe" style="margin:6px 0;">Entrar Superfoods</button><br>
+          • <code>panaderia@nutria.pe</code> / <code>123</code> (Masa Madre - San Isidro)
+          <button type="button" class="btn btn-outline btn-sm demo-prov-btn" data-email="panaderia@nutria.pe" style="margin:6px 0;">Entrar Panadería</button>
+        </div>
+      </form>
+
+      <form id="prov-reg-form" class="hidden">
+        <div class="form-group">
+          <label for="pr-owner">Nombre del responsable</label>
+          <input type="text" id="pr-owner" class="form-control" required placeholder="Ej: Sofía Ramos" />
+        </div>
+        <div class="form-group">
+          <label for="pr-store-name">Nombre de la tienda / emprendimiento</label>
+          <input type="text" id="pr-store-name" class="form-control" required placeholder="Ej: EcoVida Perú" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="pr-dept">Departamento (Perú)</label>
+            <select id="pr-dept" class="form-control"></select>
+          </div>
+          <div class="form-group">
+            <label for="pr-dist">Distrito</label>
+            <select id="pr-dist" class="form-control"></select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="pr-addr">Dirección exacta</label>
+          <input type="text" id="pr-addr" class="form-control" required placeholder="Av. Benavides 1250" />
+        </div>
+        <div class="form-group">
+          <label for="pr-email">Correo electrónico</label>
+          <input type="email" id="pr-email" class="form-control" required />
+        </div>
+        <div class="form-group">
+          <label for="pr-pass">Contraseña</label>
+          <input type="password" id="pr-pass" class="form-control" required />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Registrar Proveedor y Tienda</button>
+      </form>
+    </section>
+
+    <!-- DASHBOARD DE PROVEEDOR LOGUEADO -->
+    <section id="prov-workspace" class="hidden">
+      <!-- TAB 1: PERFIL DE TIENDA -->
+      <div id="ptab-mi-tienda">
+        <div class="section-header">
+          <h2 class="section-title">📍 Perfil, Ubicación en Perú y Condiciones de Entrega</h2>
+        </div>
+        <div class="card">
+          <form id="store-profile-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="sp-name">Nombre de la Tienda</label>
+                <input type="text" id="sp-name" class="form-control" required />
+              </div>
+              <div class="form-group">
+                <label for="sp-category">Categoría</label>
+                <input type="text" id="sp-category" class="form-control" required placeholder="Ej: Bowls y Orgánicos" />
+              </div>
+              <div class="form-group">
+                <label for="sp-emoji">Ícono / Emoji</label>
+                <input type="text" id="sp-emoji" class="form-control" maxlength="4" value="🥗" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="sp-desc">Descripción del emprendimiento</label>
+              <textarea id="sp-desc" class="form-control" rows="2" required></textarea>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="sp-dept">Departamento (Perú)</label>
+                <select id="sp-dept" class="form-control"></select>
+              </div>
+              <div class="form-group">
+                <label for="sp-dist">Distrito</label>
+                <select id="sp-dist" class="form-control"></select>
+              </div>
+              <div class="form-group">
+                <label for="sp-addr">Dirección del local</label>
+                <input type="text" id="sp-addr" class="form-control" required />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="sp-hours">Horario de atención</label>
+                <input type="text" id="sp-hours" class="form-control" required placeholder="Lun - Sáb: 08:00 - 20:00" />
+              </div>
+              <div class="form-group">
+                <label for="sp-fee">Costo de Delivery (S/)</label>
+                <input type="number" step="0.50" min="0" id="sp-fee" class="form-control" />
+              </div>
+              <div class="form-group">
+                <label for="sp-time">Tiempo estimado de entrega</label>
+                <input type="text" id="sp-time" class="form-control" placeholder="25 - 35 min" />
+              </div>
+            </div>
+            <div style="display:flex;gap:20px;margin:10px 0 18px;flex-wrap:wrap;">
+              <label style="display:flex;align-items:center;gap:8px;font-weight:700;cursor:pointer;">
+                <input type="checkbox" id="sp-delivery" /> Ofrece Delivery a domicilio
+              </label>
+              <label style="display:flex;align-items:center;gap:8px;font-weight:700;cursor:pointer;">
+                <input type="checkbox" id="sp-pickup" /> Permite Recojo en establecimiento
+              </label>
+            </div>
+            <button type="submit" class="btn btn-primary">💾 Guardar Cambios de Tienda</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- TAB 2: PRODUCTOS -->
+      <div id="ptab-productos" class="hidden">
+        <div class="section-header">
+          <h2 class="section-title">🥗 Publicar y Actualizar Catálogo Saludable</h2>
+        </div>
+
+        <div class="card" style="margin-bottom:24px;">
+          <h3 style="margin-bottom:12px;">➕ Agregar Nuevo Producto</h3>
+          <form id="add-product-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="np-name">Nombre del producto</label>
+                <input type="text" id="np-name" class="form-control" required placeholder="Ej: Bowl de Quinua y Trucha" />
+              </div>
+              <div class="form-group">
+                <label for="np-cat">Categoría</label>
+                <select id="np-cat" class="form-control">
+                  <option value="Almuerzos">Almuerzos</option>
+                  <option value="Snacks">Snacks</option>
+                  <option value="Bebidas">Bebidas</option>
+                  <option value="Panadería">Panadería</option>
+                  <option value="Frutas y Extractos">Frutas y Extractos</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="np-price">Precio (S/)</label>
+                <input type="number" step="0.50" min="1" id="np-price" class="form-control" required />
+              </div>
+              <div class="form-group">
+                <label for="np-stock">Stock disponible</label>
+                <input type="number" min="0" id="np-stock" class="form-control" required value="15" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="np-desc">Descripción breve</label>
+                <input type="text" id="np-desc" class="form-control" required placeholder="Ideal para almuerzo ligero en universidad" />
+              </div>
+              <div class="form-group">
+                <label for="np-emoji">Emoji visual</label>
+                <input type="text" id="np-emoji" class="form-control" value="🥗" maxlength="4" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="np-ing">Ingredientes completos</label>
+              <input type="text" id="np-ing" class="form-control" required placeholder="Quinua orgánica, palta, espinaca, limón..." />
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label for="np-cal">Calorías (kcal)</label><input type="number" id="np-cal" class="form-control" value="350" required /></div>
+              <div class="form-group"><label for="np-prot">Proteínas</label><input type="text" id="np-prot" class="form-control" value="16g" required /></div>
+              <div class="form-group"><label for="np-carb">Carbohidratos</label><input type="text" id="np-carb" class="form-control" value="38g" required /></div>
+              <div class="form-group"><label for="np-fat">Grasas</label><input type="text" id="np-fat" class="form-control" value="12g" required /></div>
+              <div class="form-group"><label for="np-fib">Fibra</label><input type="text" id="np-fib" class="form-control" value="7g" required /></div>
+              <div class="form-group"><label for="np-sod">Sodio</label><input type="text" id="np-sod" class="form-control" value="220mg" required /></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="np-allergens">Alérgenos (separados por coma, o "Ninguno")</label>
+                <input type="text" id="np-allergens" class="form-control" value="Ninguno" />
+              </div>
+              <div class="form-group">
+                <label for="np-benefits">Beneficios para NutriBot (separados por coma)</label>
+                <input type="text" id="np-benefits" class="form-control" value="Energía sostenida, Sin gluten" />
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary">✅ Publicar Producto en Marketplace</button>
+          </form>
+        </div>
+
+        <h3 style="margin-bottom:12px;">📋 Productos Publicados en tu Tienda</h3>
+        <div id="prov-products-list" class="grid-3"></div>
+      </div>
+
+      <!-- TAB 3: PEDIDOS RECIBIDOS -->
+      <div id="ptab-pedidos" class="hidden">
+        <div class="section-header">
+          <h2 class="section-title">📦 Pedidos Recibidos</h2>
+        </div>
+        <div id="prov-orders-list" class="grid-2"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <strong>NUTR-IA</strong> — Portal de Proveedores Saludables (Perú)
+  </footer>
+
+  <script src="js/store.js"></script>
+  <script src="js/nutribot.js"></script>
+  <script src="js/proveedor.js"></script>
+</body>
+</html>

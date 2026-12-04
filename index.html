@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NUTR-IA | Marketplace Saludable Inclusivo (Perú)</title>
+  <link rel="stylesheet" href="index.css" />
+</head>
+<body>
+  <header id="nutria-topbar"></header>
+
+  <div class="subnav">
+    <div class="subnav-inner">
+      <div class="subnav-pill-brand">🌱 NUTR-IA Marketplace</div>
+
+      <div class="subnav-tabs" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="tiendas">🏪 Tiendas y Catálogo</button>
+        <button type="button" class="tab-btn" data-tab="comparar">⚖️ Comparar (<span id="compare-count">0</span>)</button>
+        <button type="button" class="tab-btn" data-tab="carrito">🛒 Carrito (<span id="cart-count">0</span>)</button>
+        <button type="button" class="tab-btn" data-tab="pedidos">📦 Mis Pedidos</button>
+      </div>
+
+      <div id="buyer-session-area" class="user-session-bar"></div>
+    </div>
+  </div>
+
+  <main class="container">
+    <!-- TAB 1: TIENDAS Y CATÁLOGO -->
+    <section id="tab-tiendas">
+      <div class="hero-banner">
+        <div>
+          <h1>Alimentos y Comidas Saludables en Perú</h1>
+          <p>Conectamos tiendas locales y emprendimientos peruanos con estudiantes, docentes y público externo que buscan nutrición transparente, información clara de ingredientes y alérgenos.</p>
+        </div>
+        <button type="button" id="hero-nutribot-btn" class="btn btn-accent">
+          🦦 Consultar a NutriBot
+        </button>
+      </div>
+
+      <!-- Filtros HCI simples y directos -->
+      <div class="card" style="margin-bottom: 22px;">
+        <div class="form-row">
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="filter-search">🔍 Buscar producto o tienda</label>
+            <input type="text" id="filter-search" class="form-control" placeholder="Ej: quinua, sin gluten, bowl, pan..." />
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="filter-dept">📍 Departamento (Perú)</label>
+            <select id="filter-dept" class="form-control">
+              <option value="">Todos los departamentos</option>
+            </select>
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="filter-allergen">⚠️ Libre de alérgeno</label>
+            <select id="filter-allergen" class="form-control">
+              <option value="">Sin filtro de alérgenos</option>
+              <option value="Gluten">Libre de Gluten</option>
+              <option value="Lácteos">Libre de Lácteos</option>
+              <option value="Frutos secos">Libre de Frutos secos</option>
+              <option value="Huevo">Libre de Huevo</option>
+            </select>
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="filter-delivery">🚚 Modalidad</label>
+            <select id="filter-delivery" class="form-control">
+              <option value="">Delivery o Recojo</option>
+              <option value="delivery">Solo con Delivery</option>
+              <option value="pickup">Solo con Recojo en tienda</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div id="selected-store-banner" class="hidden" style="margin-bottom: 20px;"></div>
+
+      <div class="section-header">
+        <h2 class="section-title">Tiendas Saludables Recomendadas</h2>
+        <button type="button" id="reset-store-filter" class="btn btn-outline btn-sm hidden">← Ver todas las tiendas</button>
+      </div>
+      <div id="stores-grid" class="grid-2" style="margin-bottom: 30px;"></div>
+
+      <div class="section-header">
+        <h2 class="section-title" id="products-heading">Productos Nutritivos Disponibles</h2>
+      </div>
+      <div id="products-grid" class="grid-3"></div>
+    </section>
+
+    <!-- TAB 2: COMPARADOR -->
+    <section id="tab-comparar" class="hidden">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">⚖️ Comparador Nutricional de Alternativas</h2>
+          <p style="color:var(--text-muted);font-size:0.9rem;">Compara ingredientes, macronutrientes, alérgenos y precios para tomar decisiones informadas.</p>
+        </div>
+        <button type="button" id="clear-compare-btn" class="btn btn-outline btn-sm">Limpiar comparador</button>
+      </div>
+      <div id="compare-content"></div>
+    </section>
+
+    <!-- TAB 3: CARRITO Y CHECKOUT -->
+    <section id="tab-carrito" class="hidden">
+      <div class="section-header">
+        <h2 class="section-title">🛒 Tu Carrito de Compra Saludable</h2>
+      </div>
+      <div id="cart-content"></div>
+    </section>
+
+    <!-- TAB 4: MIS PEDIDOS -->
+    <section id="tab-pedidos" class="hidden">
+      <div class="section-header">
+        <h2 class="section-title">📦 Seguimiento de Mis Pedidos</h2>
+      </div>
+      <div id="buyer-orders-content"></div>
+    </section>
+  </main>
+
+  <!-- MODAL DETALLE DE PRODUCTO -->
+  <div id="product-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pm-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="pm-title">Detalle Nutricional</h3>
+        <button type="button" id="pm-close" class="btn btn-outline btn-sm">✕ Cerrar</button>
+      </div>
+      <div id="pm-body"></div>
+    </div>
+  </div>
+
+  <!-- MODAL LOGIN / REGISTRO COMPRADOR -->
+  <div id="buyer-auth-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="bam-title">
+    <div class="modal-box" style="max-width:480px;">
+      <div class="modal-header">
+        <h3 id="bam-title">👤 Cuenta de Comprador NUTR-IA</h3>
+        <button type="button" id="bam-close" class="btn btn-outline btn-sm">✕ Cerrar</button>
+      </div>
+      <div style="display:flex;gap:8px;margin-bottom:14px;">
+        <button type="button" id="bam-tab-login" class="btn btn-primary btn-sm" style="flex:1;">Iniciar Sesión</button>
+        <button type="button" id="bam-tab-reg" class="btn btn-outline btn-sm" style="flex:1;">Registrarme</button>
+      </div>
+
+      <form id="buyer-login-form">
+        <div class="form-group">
+          <label for="bl-email">Correo electrónico</label>
+          <input type="email" id="bl-email" class="form-control" required placeholder="camila@nutria.pe" />
+        </div>
+        <div class="form-group">
+          <label for="bl-pass">Contraseña</label>
+          <input type="password" id="bl-pass" class="form-control" required placeholder="123" />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Ingresar como Comprador</button>
+        <div class="demo-accounts-box">
+          <strong>Cuentas Demo (Perú):</strong><br>
+          • Estudiante: <code>camila@nutria.pe</code> / <code>123</code> <button type="button" class="btn btn-outline btn-sm demo-buyer-btn" data-email="camila@nutria.pe" style="margin-top:6px;">Entrar rápido (Camila)</button><br>
+          • Docente: <code>martin@nutria.pe</code> / <code>123</code> <button type="button" class="btn btn-outline btn-sm demo-buyer-btn" data-email="martin@nutria.pe" style="margin-top:6px;">Entrar rápido (Prof. Martín)</button>
+        </div>
+      </form>
+
+      <form id="buyer-reg-form" class="hidden">
+        <div class="form-group">
+          <label for="br-name">Nombre completo</label>
+          <input type="text" id="br-name" class="form-control" required placeholder="Ej: Lucía Torres" />
+        </div>
+        <div class="form-group">
+          <label for="br-type">Perfil en la comunidad</label>
+          <select id="br-type" class="form-control">
+            <option value="Estudiante Universitario">Estudiante Universitario</option>
+            <option value="Docente">Docente</option>
+            <option value="Público Externo">Público Externo</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="br-dept">Departamento (Perú)</label>
+            <select id="br-dept" class="form-control"></select>
+          </div>
+          <div class="form-group">
+            <label for="br-dist">Distrito</label>
+            <select id="br-dist" class="form-control"></select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="br-addr">Dirección de entrega</label>
+          <input type="text" id="br-addr" class="form-control" required placeholder="Av. Universitaria 1801" />
+        </div>
+        <div class="form-group">
+          <label for="br-email">Correo electrónico</label>
+          <input type="email" id="br-email" class="form-control" required />
+        </div>
+        <div class="form-group">
+          <label for="br-pass">Contraseña</label>
+          <input type="password" id="br-pass" class="form-control" required />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Crear Cuenta de Comprador</button>
+      </form>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <strong>NUTR-IA</strong> — Prototipo web centrado en el usuario (Design Thinking, Lean UX, Scrum e IHC) · Marketplace Saludable en Perú
+  </footer>
+
+  <script src="js/store.js"></script>
+  <script src="js/nutribot.js"></script>
+  <script src="js/comprador.js"></script>
+</body>
+</html>

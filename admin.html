@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NUTR-IA | Panel Administrador (Perú)</title>
+  <link rel="stylesheet" href="index.css" />
+</head>
+<body>
+  <header id="nutria-topbar"></header>
+
+  <div class="subnav">
+    <div class="subnav-inner">
+      <div class="subnav-pill-brand">⚙️ Administración NUTR-IA</div>
+      <div id="admin-tabs" class="subnav-tabs hidden">
+        <button type="button" class="tab-btn active" data-tab="dashboard">📊 Dashboard Semanal</button>
+        <button type="button" class="tab-btn" data-tab="proveedores">🏪 Proveedores y Tiendas</button>
+        <button type="button" class="tab-btn" data-tab="motorizados">🛵 Motorizados</button>
+        <button type="button" class="tab-btn" data-tab="hci">🧪 Métricas HCI / UX</button>
+      </div>
+      <div id="admin-session-area" class="user-session-bar"></div>
+    </div>
+  </div>
+
+  <main class="container">
+    <!-- LOGIN ADMIN -->
+    <section id="admin-auth-section" class="auth-panel">
+      <h1 style="font-size:1.5rem;margin-bottom:6px;">⚙️ Panel de Administración NUTR-IA</h1>
+      <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:16px;">
+        Monitoreo semanal de proveedores que ingresan sus productos, seguimiento de tiendas en Perú, motorizados y métricas HCI.
+      </p>
+      <form id="admin-login-form">
+        <div class="form-group">
+          <label for="al-email">Correo de administrador</label>
+          <input type="email" id="al-email" class="form-control" required placeholder="admin@nutria.pe" />
+        </div>
+        <div class="form-group">
+          <label for="al-pass">Contraseña</label>
+          <input type="password" id="al-pass" class="form-control" required placeholder="123" />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Ingresar al Dashboard Admin</button>
+        <div class="demo-accounts-box">
+          <strong>Acceso Demo Admin:</strong><br>
+          <code>admin@nutria.pe</code> / <code>123</code>
+          <br><button type="button" id="demo-admin-btn" class="btn btn-outline btn-sm" style="margin-top:6px;">Entrar rápido como Admin</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- WORKSPACE ADMIN -->
+    <section id="admin-workspace" class="hidden">
+      <!-- TAB 1: DASHBOARD SEMANAL -->
+      <div id="atab-dashboard">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">📊 Dashboard Semanal de Ingreso de Proveedores y Productos</h2>
+            <p style="color:var(--text-muted);font-size:0.9rem;">Actualización automática semanal: registra cuándo cada proveedor ingresa a la plataforma y cuántos productos publica.</p>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <label for="week-filter" style="font-weight:700;font-size:0.86rem;">Filtrar semana:</label>
+            <select id="week-filter" class="form-control" style="width:auto;"></select>
+          </div>
+        </div>
+
+        <div id="admin-kpis" class="grid-4" style="margin-bottom:24px;"></div>
+
+        <div class="card" style="margin-bottom:24px;">
+          <div class="section-header" style="margin-bottom:6px;">
+            <h3>📈 Evolución Semanal: Proveedores Activos vs. Productos Ingresados</h3>
+            <div style="display:flex;gap:12px;font-size:0.82rem;font-weight:700;">
+              <span><span style="display:inline-block;width:12px;height:12px;background:var(--primary);border-radius:3px;"></span> Proveedores que ingresaron</span>
+              <span><span style="display:inline-block;width:12px;height:12px;background:var(--accent);border-radius:3px;"></span> Productos agregados</span>
+            </div>
+          </div>
+          <div id="admin-weekly-chart" class="weekly-chart"></div>
+        </div>
+
+        <div class="section-header">
+          <h3>🗓️ Registro Cronológico de Ingreso Semanal de Proveedores</h3>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Semana</th>
+                <th>Fecha y Hora de Ingreso</th>
+                <th>Proveedor / Tienda</th>
+                <th>Ubicación (Perú)</th>
+                <th>Productos Ingresados</th>
+                <th>Actividad Registrada</th>
+              </tr>
+            </thead>
+            <tbody id="admin-weekly-table"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 2: PROVEEDORES Y TIENDAS -->
+      <div id="atab-proveedores" class="hidden">
+        <div class="section-header">
+          <h2 class="section-title">🏪 Comercios y Emprendimientos Registrados en Perú</h2>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tienda</th>
+                <th>Ubicación (Perú)</th>
+                <th>Productos</th>
+                <th>Modalidades</th>
+                <th>Fecha de Ingreso</th>
+                <th>Estado</th>
+                <th>Acción</th>
+              </tr>
+            </thead>
+            <tbody id="admin-stores-table"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 3: MOTORIZADOS -->
+      <div id="atab-motorizados" class="hidden">
+        <div class="section-header">
+          <h2 class="section-title">🛵 Red de Motorizados NUTR-IA</h2>
+        </div>
+        <div id="admin-drivers-grid" class="grid-3"></div>
+      </div>
+
+      <!-- TAB 4: MÉTRICAS HCI -->
+      <div id="atab-hci" class="hidden">
+        <div class="section-header">
+          <h2 class="section-title">🧪 Marco de Evaluación HCI (Design Thinking · Lean UX · Scrum)</h2>
+        </div>
+        <div class="card" style="border-left:5px solid var(--accent);margin-bottom:20px;">
+          <strong>Nota metodológica:</strong> Las métricas mostradas a continuación corresponden al protocolo propuesto para evaluar el prototipo NUTR-IA. <strong>No se presentan resultados empíricos hasta realizar pruebas reales con participantes</strong> (estudiantes, docentes y público externo).
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h3>🎯 Efectividad</h3>
+            <p style="color:var(--text-muted);font-size:0.9rem;margin:6px 0;">Tasa de finalización exitosa de tareas clave (buscar producto sin alérgeno, comparar alternativas, completar pedido o publicar producto).</p>
+            <span class="badge badge-amber">Pendiente de pruebas con participantes</span>
+          </div>
+          <div class="card">
+            <h3>⏱️ Eficiencia</h3>
+            <p style="color:var(--text-muted);font-size:0.9rem;margin:6px 0;">Tiempo promedio y número de pasos/clics para completar un pedido o registrar un catálogo sin pasos innecesarios.</p>
+            <span class="badge badge-amber">Pendiente de pruebas con participantes</span>
+          </div>
+          <div class="card">
+            <h3>😊 Satisfacción</h3>
+            <p style="color:var(--text-muted);font-size:0.9rem;margin:6px 0;">Evaluación mediante cuestionario SUS (System Usability Scale) y percepción de confianza en la información nutricional.</p>
+            <span class="badge badge-amber">Pendiente de pruebas con participantes</span>
+          </div>
+          <div class="card">
+            <h3>♿ Accesibilidad</h3>
+            <p style="color:var(--text-muted);font-size:0.9rem;margin:6px 0;">Verificación WCAG AA: uso de Alto Contraste, escalado de texto, navegación por teclado y lector de voz integrado (Narrador).</p>
+            <span class="badge badge-amber">Pendiente de pruebas con participantes</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <strong>NUTR-IA</strong> — Dashboard Administrativo y Monitoreo Semanal
+  </footer>
+
+  <script src="js/store.js"></script>
+  <script src="js/nutribot.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

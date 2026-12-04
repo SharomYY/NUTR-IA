@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NUTR-IA | Portal Motorizado (Perú)</title>
+  <link rel="stylesheet" href="index.css" />
+</head>
+<body>
+  <header id="nutria-topbar"></header>
+
+  <div class="subnav">
+    <div class="subnav-inner">
+      <div class="subnav-pill-brand">🛵 Motorizado NUTR-IA</div>
+      <div id="moto-tabs" class="subnav-tabs hidden">
+        <button type="button" class="tab-btn active" data-tab="disponibles">📍 Pedidos Disponibles</button>
+        <button type="button" class="tab-btn" data-tab="en-curso">🚀 Mis Entregas en Curso</button>
+        <button type="button" class="tab-btn" data-tab="historial">💰 Historial y Ganancias</button>
+      </div>
+      <div id="moto-session-area" class="user-session-bar"></div>
+    </div>
+  </div>
+
+  <main class="container">
+    <!-- LOGIN / REGISTRO MOTORIZADO -->
+    <section id="moto-auth-section" class="auth-panel">
+      <h1 style="font-size:1.5rem;margin-bottom:6px;">🛵 Trabaja como Motorizado NUTR-IA</h1>
+      <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:16px;">
+        Reparte alimentos saludables de tiendas locales en tu distrito de Perú y gestiona tus entregas en tiempo real.
+      </p>
+
+      <div style="display:flex;gap:8px;margin-bottom:16px;">
+        <button type="button" id="ma-tab-login" class="btn btn-primary btn-sm" style="flex:1;">Iniciar Sesión</button>
+        <button type="button" id="ma-tab-reg" class="btn btn-outline btn-sm" style="flex:1;">Postular / Registrarme</button>
+      </div>
+
+      <form id="moto-login-form">
+        <div class="form-group">
+          <label for="ml-email">Correo del repartidor</label>
+          <input type="email" id="ml-email" class="form-control" required placeholder="moto@nutria.pe" />
+        </div>
+        <div class="form-group">
+          <label for="ml-pass">Contraseña</label>
+          <input type="password" id="ml-pass" class="form-control" required placeholder="123" />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Ingresar como Motorizado</button>
+
+        <div class="demo-accounts-box">
+          <strong>Cuenta Demo Motorizado:</strong><br>
+          • <code>moto@nutria.pe</code> / <code>123</code> (Carlos Rojas · Moto Honda CB125 · Miraflores)
+          <br><button type="button" id="demo-moto-btn" class="btn btn-outline btn-sm" style="margin-top:6px;">Entrar rápido (Carlos Rojas)</button>
+        </div>
+      </form>
+
+      <form id="moto-reg-form" class="hidden">
+        <div class="form-group">
+          <label for="mr-name">Nombre completo</label>
+          <input type="text" id="mr-name" class="form-control" required placeholder="Ej: Jorge Medina" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="mr-vehicle">Vehículo</label>
+            <input type="text" id="mr-vehicle" class="form-control" required placeholder="Moto / Bicicleta eléctrica" />
+          </div>
+          <div class="form-group">
+            <label for="mr-plate">Placa</label>
+            <input type="text" id="mr-plate" class="form-control" required placeholder="PE-9012" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="mr-dept">Departamento (Perú)</label>
+            <select id="mr-dept" class="form-control"></select>
+          </div>
+          <div class="form-group">
+            <label for="mr-dist">Distrito base</label>
+            <select id="mr-dist" class="form-control"></select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="mr-email">Correo electrónico</label>
+          <input type="email" id="mr-email" class="form-control" required />
+        </div>
+        <div class="form-group">
+          <label for="mr-pass">Contraseña</label>
+          <input type="password" id="mr-pass" class="form-control" required />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Registrarme como Motorizado NUTR-IA</button>
+      </form>
+    </section>
+
+    <!-- WORKSPACE MOTORIZADO -->
+    <section id="moto-workspace" class="hidden">
+      <div class="card" style="margin-bottom:20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;">
+        <div>
+          <h2 id="moto-welcome-name" style="font-size:1.3rem;">Repartidor</h2>
+          <p id="moto-vehicle-info" style="color:var(--text-muted);font-size:0.88rem;"></p>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+          <span class="user-chip">💰 Ganancias acumuladas: <strong id="moto-earnings">S/ 0.00</strong></span>
+          <button type="button" id="moto-toggle-avail" class="btn btn-primary btn-sm">🟢 Disponible</button>
+        </div>
+      </div>
+
+      <div id="mtab-disponibles">
+        <div class="section-header">
+          <h2 class="section-title">📍 Pedidos Listos para Delivery en Perú</h2>
+        </div>
+        <div id="moto-available-list" class="grid-2"></div>
+      </div>
+
+      <div id="mtab-en-curso" class="hidden">
+        <div class="section-header">
+          <h2 class="section-title">🚀 Mis Entregas Activas</h2>
+        </div>
+        <div id="moto-active-list" class="grid-2"></div>
+      </div>
+
+      <div id="mtab-historial" class="hidden">
+        <div class="section-header">
+          <h2 class="section-title">💰 Historial de Entregas Completadas</h2>
+        </div>
+        <div id="moto-history-list" class="grid-2"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <strong>NUTR-IA</strong> — Red de Repartidores Saludables en Perú
+  </footer>
+
+  <script src="js/store.js"></script>
+  <script src="js/nutribot.js"></script>
+  <script src="js/motorizado.js"></script>
+</body>
+</html>
